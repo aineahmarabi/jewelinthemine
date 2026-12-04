@@ -16,7 +16,7 @@ export type Post = {
 export const GENRES = [
   { name: "Mining", blurb: "Field notes from the pit, the plant and the people who keep both running." },
   { name: "Mentorship", blurb: "Lessons passed hand to hand: what I was taught and what I try to pass on." },
-  { name: "Faith", blurb: "Where belief meets ordinary days: gratitude, doubt and grace." },
+  { name: "Faith", blurb: "Where belief meets ordinary days: gratitude, God's sovereignty, grace and mercy" },
   { name: "Travel", blurb: "Roads, places and the history nobody handed us in school." },
   { name: "Reflections", blurb: "Quiet pages written to make sense of a season." },
   { name: "Relationship", blurb: "Family, friendship and love: the people who shape us." },

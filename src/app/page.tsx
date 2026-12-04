@@ -17,17 +17,23 @@ function newest(posts: Post[]): Post | undefined {
   return [...posts].sort((a, b) => +new Date(b.publishedAt ?? 0) - +new Date(a.publishedAt ?? 0))[0];
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const latest = newest(await getPosts());
-  const images = latest?.mainImage ? [`${urlFor(latest.mainImage)}?w=1200&h=630&fit=crop&auto=format`] : undefined;
-  const description = "Stories of discovery, faith, and adventure.";
-  return {
+// Sharing the main site shows the ruby, the real favicon, not any single story
+export const metadata: Metadata = {
+  title: "Jewel in the Mines",
+  description: "Stories of discovery, faith, and adventure.",
+  openGraph: {
     title: "Jewel in the Mines",
-    description,
-    openGraph: { title: "Jewel in the Mines", description, url: "/", images },
-    twitter: { card: "summary_large_image", title: "Jewel in the Mines", description, images },
-  };
-}
+    description: "Stories of discovery, faith, and adventure.",
+    url: "/",
+    images: [{ url: "/og-ruby.png", width: 512, height: 512, alt: "Jewel in the Mines" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "Jewel in the Mines",
+    description: "Stories of discovery, faith, and adventure.",
+    images: ["/og-ruby.png"],
+  },
+};
 
 export default async function Home() {
   const posts: Post[] = await getPosts();
@@ -117,7 +123,7 @@ export default async function Home() {
         <Ruby className="mx-auto size-8" />
         <h2 className="mt-4 text-2xl font-normal sm:text-3xl">That is as deep as it goes.</h2>
         <p className="mx-auto mt-4 max-w-md leading-relaxed text-[#f3e9d6]/70">
-          Every story above is a find. New ones surface whenever Imelda writes them.
+          Every story above is a treasure!
         </p>
       </section>
       <DepthGauge levels={layers.map((l) => ({ id: l.id, name: l.name, depth: l.depth }))} />

@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import ConsoleSignature from "@/components/ConsoleSignature";
 import Navbar from "@/components/Navbar";
 import { Fraunces, Jost } from 'next/font/google';
 import "./globals.css";
@@ -45,6 +46,7 @@ export default function RootLayout({
         {children}
         <Footer /> 
         <ScrollToTop />
+        <ConsoleSignature />
       </body>
 
     </html>

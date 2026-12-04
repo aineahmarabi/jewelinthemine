@@ -15,8 +15,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const url = `/${category.toLowerCase()}/${slug}`;
   const description = post.excerpt || "Stories of discovery, faith, and adventure.";
-  // the story's own photo, cropped to the shape link previews like
-  const images = post.mainImage ? [`${urlFor(post.mainImage)}?w=1200&h=630&fit=crop&auto=format`] : undefined;
+  // the story's own photograph, whole and uncropped (size read from the Sanity asset id)
+  let images: { url: string; width?: number; height?: number; alt: string }[] | undefined;
+  if (post.mainImage) {
+    const dims = /-(\d+)x(\d+)-/.exec(String(post.mainImage.asset?._ref ?? ""));
+    const ow = dims ? +dims[1] : undefined;
+    const oh = dims ? +dims[2] : undefined;
+    const w = ow ? Math.min(1200, ow) : 1200;
+    images = [
+      {
+        url: `${urlFor(post.mainImage)}?w=${w}&fm=jpg&q=82`,
+        width: w,
+        height: ow && oh ? Math.round((w * oh) / ow) : undefined,
+        alt: post.title,
+      },
+    ];
+  }
   return {
     title: `${post.title} | Jewel in the Mines`,
     description,

@@ -53,7 +53,8 @@ export default async function StoryPage({ slug, category }: { slug: string; cate
   // a story only lives under its own category
   if (!post || String(post.category ?? "").toLowerCase() !== category.toLowerCase()) return notFound();
 
-  const currentUrl = `${process.env.NEXT_PUBLIC_SITE_URL || ""}/${category.toLowerCase()}/${slug}`;
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.jewelinthemines.com").replace(/\/$/, "");
+  const currentUrl = `${site}/${category.toLowerCase()}/${slug}`;
   const all: Post[] = await getPosts();
 
   const gi = Math.max(0, GENRES.findIndex((g) => g.name.toLowerCase() === category.toLowerCase()));

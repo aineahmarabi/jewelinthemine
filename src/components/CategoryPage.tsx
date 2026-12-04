@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getPosts } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
 import { LAYERS } from "./layers";
-import { RubyLarge } from "./Ruby";
+import { Favicon, RubyLarge } from "./Ruby";
 import { GENRES, fmtDate, postHref, type Post } from "./PostList";
 
 /**
@@ -96,7 +96,7 @@ export default async function CategoryPage({ name }: { name: string }) {
                       />
                     ) : (
                       <span className="grid size-full place-items-center">
-                        <RubyLarge className="size-10" />
+                        <Favicon className="size-10" />
                       </span>
                     )}
                   </span>

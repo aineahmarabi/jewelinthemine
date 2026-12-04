@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getPosts } from "@/lib/sanity";
-import { GENRES, type Post } from "@/components/PostList";
+import { GENRES, fmtDate, postHref, type Post } from "@/components/PostList";
 import GemCard from "@/components/GemCard";
 import DepthGauge from "@/components/DepthGauge";
 import Hero from "@/components/Hero";
@@ -10,6 +11,23 @@ import Ruby from "@/components/Ruby";
 import { LAYERS } from "@/components/layers";
 
 export const dynamic = "force-dynamic";
+
+// the newest story, wherever it sits in the list
+function newest(posts: Post[]): Post | undefined {
+  return [...posts].sort((a, b) => +new Date(b.publishedAt ?? 0) - +new Date(a.publishedAt ?? 0))[0];
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const latest = newest(await getPosts());
+  const images = latest?.mainImage ? [`${urlFor(latest.mainImage)}?w=1200&h=630&fit=crop&auto=format`] : undefined;
+  const description = "Stories of discovery, faith, and adventure.";
+  return {
+    title: "Jewel in the Mines",
+    description,
+    openGraph: { title: "Jewel in the Mines", description, url: "/", images },
+    twitter: { card: "summary_large_image", title: "Jewel in the Mines", description, images },
+  };
+}
 
 export default async function Home() {
   const posts: Post[] = await getPosts();
@@ -32,7 +50,21 @@ export default async function Home() {
 
   return (
     <main>
-      <Hero>
+      <Hero
+        latest={(() => {
+          const l = newest(posts);
+          return l
+            ? {
+                title: l.title,
+                href: postHref(l),
+                img: l.mainImage ? urlFor(l.mainImage) : undefined,
+                excerpt: l.excerpt,
+                date: fmtDate(l.publishedAt),
+                category: l.category,
+              }
+            : undefined;
+        })()}
+      >
         <Bulletins
           items={GENRES.map((g) => ({
             name: g.name,

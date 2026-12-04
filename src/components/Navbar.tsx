@@ -49,9 +49,14 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-3 font-serif text-xl tracking-tight text-ink sm:text-2xl">
-            <Ruby className="size-6" />
-            Jewel in the Mines
+          <Link href="/" className="flex items-center gap-3 text-ink">
+            <Ruby className="size-7" />
+            <span className="block">
+              <span className="block font-serif text-xl leading-none tracking-tight sm:text-2xl">Jewel in the Mines</span>
+              <span className="mt-1 block text-[0.62rem] italic leading-none tracking-wide text-muted sm:text-xs">
+                Stories of discovery, faith, and adventure.
+              </span>
+            </span>
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">

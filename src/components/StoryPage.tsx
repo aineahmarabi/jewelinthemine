@@ -5,7 +5,7 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import ShareButtons from "@/components/ShareButtons";
 import GemCard from "@/components/GemCard";
 import ReadingProgress from "@/components/ReadingProgress";
-import { RubyLarge } from "@/components/Ruby";
+import { Favicon } from "@/components/Ruby";
 import { LAYERS } from "@/components/layers";
 import { GENRES, fmtDate, postHref, type Post } from "@/components/PostList";
 import Link from "next/link";
@@ -81,7 +81,7 @@ export default async function StoryPage({ slug, category }: { slug: string; cate
             <img src={urlFor(post.mainImage)} alt="" className="absolute inset-0 -z-20 size-full object-cover" />
           ) : (
             <span className="absolute inset-0 -z-20 grid place-items-center">
-              <RubyLarge className="size-40" />
+              <Favicon className="size-32" />
             </span>
           )}
           <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />

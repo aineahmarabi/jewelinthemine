@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { RubyLarge } from "./Ruby";
+import { Favicon } from "./Ruby";
 
 /** A ruby that travels along a thin line as the story is read. */
 export default function ReadingProgress({ targetId }: { targetId: string }) {
@@ -27,7 +27,7 @@ export default function ReadingProgress({ targetId }: { targetId: string }) {
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-1 bg-black/5">
       <div className="h-full bg-accent" style={{ width: `${pct * 100}%` }} />
       <span className="absolute top-[3px] -translate-x-1/2" style={{ left: `${pct * 100}%` }}>
-        <RubyLarge className="size-4 drop-shadow" />
+        <Favicon className="size-4 drop-shadow" />
       </span>
     </div>
   );

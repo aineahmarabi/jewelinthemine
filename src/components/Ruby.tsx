@@ -40,6 +40,14 @@ export default function Ruby({ className = "size-6" }: { className?: string }) {
   );
 }
 
+/** The real favicon, plain: the tilted ruby that stands in where a story has no photograph. */
+export function Favicon({ className = "size-10" }: { className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/favicon.ico" alt="" width={32} height={32} className={`${className} object-contain`} aria-hidden />
+  );
+}
+
 /** Same ruby redrawn as vector, for large sizes where the 32px icon would blur. */
 export function RubyLarge({ className = "size-6" }: { className?: string }) {
   return (

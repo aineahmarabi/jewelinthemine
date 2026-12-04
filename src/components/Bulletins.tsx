@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { RubyLarge } from "./Ruby";
+import { Favicon } from "./Ruby";
 
 export type Story = { title: string; img?: string };
 export type Bulletin = { name: string; href: string; stories: Story[] };
@@ -38,7 +38,7 @@ function Poster({ b, i }: { b: Bulletin; i: number }) {
           <img key={n} src={s.img} alt="" className="poster-img absolute inset-0 size-full object-cover" />
         ) : (
           <span key={n} className="poster-img absolute inset-0 grid place-items-center bg-[#3a2e23]">
-            <RubyLarge className="size-20 opacity-90" />
+            <Favicon className="size-20" />
           </span>
         )}
         <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/40" />

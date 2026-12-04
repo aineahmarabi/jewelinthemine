@@ -18,11 +18,17 @@ const fraunces = Fraunces({
   display: 'swap',
 });
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.jewelinthemines.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: "Jewel in the Mines",
-  description: "A blog by Imelda Nasubo",
+  description: "Stories of discovery, faith, and adventure. A blog by Imelda Nasubo.",
+  openGraph: { siteName: "Jewel in the Mines", type: "website", locale: "en_GB" },
+  twitter: { card: "summary_large_image" },
   icons: {
-    icon: "/favicon.ico"}
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({

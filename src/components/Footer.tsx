@@ -65,15 +65,17 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/15 py-6 px-4 text-center text-sm text-[#f3e9d6]/70">
-        &copy; {new Date().getFullYear()} Jewel in the Mines. All rights reserved.{" "}
-        <a
-          href="https://marabimadeit.co.ke"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#f4a6ab] underline underline-offset-4 hover:opacity-80"
-        >
-          Marabi Made It <span aria-hidden>&#8599;</span>
-        </a>
+        <p>&copy; {new Date().getFullYear()} Jewel in the Mines. All rights reserved.</p>
+        <p className="mt-2">
+          <a
+            href="https://marabimadeit.co.ke"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#f4a6ab] hover:opacity-80"
+          >
+            <span className="underline underline-offset-4">Marabi Made It</span> <span aria-hidden>&#8599;</span>
+          </a>
+        </p>
       </div>
     </footer>
   );

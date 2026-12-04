@@ -1,4 +1,13 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f6f3ec;
+  --color-ink: #1d1b18;
+  --color-muted: #6f6a61;
+  --color-line: #ded8cb;
+  --color-accent: #a8171f;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}
 @import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap');
 
 /* Define fallback-friendly variables */
@@ -42,11 +51,105 @@ body {
     bottom: 0;
     height: 2px;
     width: 0;
-    background-color: #9333EA;
+    background-color: #a8171f;
     transition: width 0.8s ease;
   }
 
   .hover-underline-animate:hover::after {
     width: 100%;
   }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* One serif for every title; Jost for everything else. */
+h1, h2, h3 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* One serif for every title; Jost for everything else. */
+h1, h2, h3 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* Gem hero: gentle float and glint */
+@keyframes gem-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes gem-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+.gem-float { animation: gem-float 6s ease-in-out infinite; }
+.gem-twinkle { animation: gem-twinkle 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .gem-float, .gem-twinkle { animation: none; }
+  .gem-twinkle { opacity: 0.8; }
+}
+
+/* A streak of light that crosses the ruby mark, clipped to the ruby itself */
+.ruby-shine { position: relative; display: inline-block; }
+.ruby-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url(/favicon.ico) center / contain no-repeat;
+  mask: url(/favicon.ico) center / contain no-repeat;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  pointer-events: none;
+}
+/* one sweep, triggered at random moments by Ruby.tsx */
+.ruby-go::after { animation: ruby-sweep 0.9s ease-in-out 1; }
+@keyframes ruby-sweep {
+  from { background-position: 160% 0; }
+  to { background-position: -60% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruby-shine::after { animation: none; opacity: 0; }
+}
+
+/* category posters: rise in, headlines wipe in, photos drift slowly */
+.poster-rise { animation: poster-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes poster-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.poster-img { animation: poster-fade 1s ease-out both, poster-drift 9s ease-out both; }
+@keyframes poster-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes poster-drift { from { transform: scale(1.14); } to { transform: scale(1); } }
+.poster-line { animation: poster-line 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes poster-line {
+  from { clip-path: inset(0 100% 0 0); transform: translateY(35%); opacity: 0; }
+  to { clip-path: inset(0 0 0 0); transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster-rise, .poster-img, .poster-line { animation: none; }
+}
+
+/* custom scrollbar for desktop pointers */
+@media (hover: hover) and (min-width: 1024px) {
+  html { scrollbar-width: thin; scrollbar-color: #a8171f #ebe5d8; }
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: #ebe5d8; }
+  ::-webkit-scrollbar-thumb {
+    background: #a8171f;
+    border-radius: 999px;
+    border: 3px solid #ebe5d8;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #8a1219; }
+}
+
+/* the first letter of a story, set large like a printed page */
+.story-body > p:first-child::first-letter {
+  float: left;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 4.6rem;
+  line-height: 0.82;
+  padding: 0.35rem 0.6rem 0 0;
+  color: #a8171f;
 }

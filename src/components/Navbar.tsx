@@ -1,189 +1,176 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import Ruby from "./Ruby";
 
 const categories = [
-  { name: "Mining", slug: "mining" },
-  { name: "Mentorship", slug: "mentorship" },
-  { name: "Faith", slug: "faith" },
-  { name: "Travel", slug: "travel" },
-  { name: "Reflections", slug: "reflections" },
-  { name: "Relationship", slug: "relationship" },
+  { href: "/mining", label: "Mining" },
+  { href: "/mentorship", label: "Mentorship" },
+  { href: "/faith", label: "Faith" },
+  { href: "/travel", label: "Travel" },
+  { href: "/reflections", label: "Reflections" },
+  { href: "/relationship", label: "Relationship" },
 ];
-
-// Dummy blogs array for demonstration
-const blogs = [
-  { title: "Mining Gold in Africa", slug: "mining-gold-in-africa" },
-  { title: "Mentorship Matters", slug: "mentorship-matters" },
-  { title: "Faith in Uncertain Times", slug: "faith-in-uncertain-times" },
-  { title: "Travel Diaries: Kenya", slug: "travel-diaries-kenya" },
-  { title: "Reflections on Growth", slug: "reflections-on-growth" },
-  { title: "Building Strong Relationships", slug: "building-strong-relationships" },
+const pages = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
+const links = [...categories, ...pages];
 
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [results, setResults] = useState<typeof blogs>([]);
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openRef = useRef<HTMLButtonElement>(null);
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchTerm.trim() === "") {
-      setResults([]);
-      return;
-    }
-    const filtered = blogs.filter((blog) =>
-      blog.title.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-    setResults(filtered);
-  };
+  // close when the page changes
+  useEffect(() => setOpen(false), [pathname]);
+
+  // lock scroll, close on Esc, move focus in and back out
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    closeRef.current?.focus();
+    const opener = openRef.current;
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+      opener?.focus();
+    };
+  }, [open]);
+
+  const active = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <header className="sticky top-0 z-50 bg-[#DFDBCF]">
-      {/* Top Row: Logo, Search */}
-      <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
-        {/* Hamburger (mobile) */}
-        <button
-          className="md:hidden text-gray-800"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Open menu"
-        >
-          <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-
-        {/* Logo & Tagline */}
-        <div className="flex flex-col items-center flex-1">
-          <Link href="/" className="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 uppercase">
+    <>
+      <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <Link href="/" className="flex items-center gap-3 font-serif text-xl tracking-tight text-ink sm:text-2xl">
+            <Ruby className="size-6" />
             Jewel in the Mines
           </Link>
-          <span className="text-xs md:text-sm text-gray-700 tracking-wide mt-1">
-            Stories of discovery, faith, and adventure
+
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-7 text-sm">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    aria-current={active(l.href) ? "page" : undefined}
+                    className={`transition-colors hover:text-accent ${active(l.href) ? "text-accent" : "text-muted"}`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <button
+            ref={openRef}
+            type="button"
+            className="-mr-2 grid size-11 place-items-center text-ink lg:hidden"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            <span className="flex w-6 flex-col items-end gap-[6px]" aria-hidden>
+              <span className="h-0.5 w-6 bg-current" />
+              <span className="h-0.5 w-4 bg-current" />
+              <span className="h-0.5 w-5 bg-current" />
+            </span>
+          </button>
+        </div>
+      </header>
+
+      {/* backdrop */}
+      <div
+        onClick={() => setOpen(false)}
+        aria-hidden
+        className={`fixed inset-0 z-[60] bg-black/50 transition-opacity duration-500 lg:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      {/* drawer */}
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        aria-hidden={!open}
+        inert={!open}
+        className={`fixed inset-y-0 right-0 z-[70] flex w-[min(22rem,88vw)] flex-col bg-paper shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+          <span className="flex items-center gap-2 font-serif text-lg text-ink">
+            <Ruby className="size-5" />
+            Menu
           </span>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+            className="-mr-2 grid size-11 place-items-center text-ink transition-transform duration-300 hover:rotate-90"
+          >
+            <svg className="size-6" fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24" aria-hidden>
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
         </div>
 
-        {/* Search */}
-        <div className="flex items-center space-x-2">
-          {!searchOpen ? (
-            <button
-              className="hover:text-[#A855F7] transition"
-              aria-label="Search"
-              onClick={() => setSearchOpen(true)}
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="7" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </button>
-          ) : (
-            <form onSubmit={handleSearch} className="relative">
-              <input
-                autoFocus
-                type="text"
-                value={searchTerm}
-                onChange={e => {
-                  setSearchTerm(e.target.value);
-                  setResults([]);
-                }}
-                placeholder="Search blogs..."
-                className="px-2 py-1 rounded border border-gray-400 focus:outline-none focus:border-[#A855F7] text-gray-900"
-                onBlur={() => setTimeout(() => setSearchOpen(false), 200)}
-              />
-              {/* Results Dropdown */}
-              {results.length > 0 && (
-                <ul className="absolute left-0 mt-1 w-full bg-white border border-gray-200 rounded shadow z-50">
-                  {results.map(blog => (
-                    <li key={blog.slug}>
-                      <Link
-                        href={`/blog/${blog.slug}`}
-                        className="block px-3 py-2 text-gray-800 hover:bg-[#A855F7]/10"
-                        onClick={() => {
-                          setSearchOpen(false);
-                          setSearchTerm("");
-                          setResults([]);
-                        }}
-                      >
-                        {blog.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </form>
-          )}
-        </div>
-      </div>
-
-      {/* Nav Links Row - hidden on mobile, flex on md+ */}
-      <nav className="bg-[#DFDBCF] border-t border-b border-gray-300">
-        <div className="max-w-6xl mx-auto flex justify-center">
-          <ul className="hidden md:flex flex-wrap items-center justify-center gap-2 md:gap-6 py-2 uppercase text-sm tracking-wider font-normal">
-            <li>
-              <Link href="/" className="px-3 py-1 rounded hover-underline-animate transition font-normal">
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link href="/about" className="px-3 py-1 rounded hover-underline-animate transition font-normal">
-                About
-              </Link>
-            </li>
-            {categories.map((cat) => (
-              <li key={cat.slug}>
+        <div className="flex-1 overflow-y-auto px-5 py-4">
+          <p className="text-[0.65rem] uppercase tracking-[0.25em] text-muted">Categories</p>
+          <ul className="mt-2">
+            {categories.map((l, i) => (
+              <li
+                key={l.href}
+                className={`transition-all duration-500 ease-out ${open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"}`}
+                style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }}
+              >
                 <Link
-                  href={`/${cat.slug}`}
-                  className="px-3 py-1 rounded hover-underline-animate transition font-normal"
+                  href={l.href}
+                  aria-current={active(l.href) ? "page" : undefined}
+                  className={`flex items-baseline justify-between border-b border-line/60 py-3 font-serif text-2xl hover:text-accent ${
+                    active(l.href) ? "text-accent" : "text-ink"
+                  }`}
                 >
-                  {cat.name}
+                  {l.label}
+                  <span className="font-sans text-xs tabular-nums text-muted">0{i + 1}</span>
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/contact" className="px-3 py-1 rounded hover-underline-animate transition font-normal">
-                Contact
-              </Link>
-            </li>
+          </ul>
+
+          <ul className="mt-6 flex gap-3">
+            {pages.map((l, i) => (
+              <li
+                key={l.href}
+                className={`transition-all duration-500 ease-out ${open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+                style={{ transitionDelay: open ? `${480 + i * 60}ms` : "0ms" }}
+              >
+                <Link
+                  href={l.href}
+                  aria-current={active(l.href) ? "page" : undefined}
+                  className="inline-block rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-accent hover:text-accent"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
-      </nav>
 
-      {/* Mobile Menu */}
-      <div
-        className={`md:hidden bg-[#DFDBCF] border-t border-gray-300 px-4 transition-all duration-300 ${
-          mobileOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0 overflow-hidden"
-        }`}
-      >
-        <ul className="flex flex-col space-y-2 py-4 font-normal">
-          <li>
-            <Link href="/" className="block py-2 px-2 rounded hover:bg-[#A855F7]/10 hover:text-[#A855F7] transition" onClick={() => setMobileOpen(false)}>
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link href="/about" className="block py-2 px-2 rounded hover:bg-[#A855F7]/10 hover:text-[#A855F7] transition" onClick={() => setMobileOpen(false)}>
-              About
-            </Link>
-          </li>
-          <li>
-            <Link href="/contact" className="block py-2 px-2 rounded hover:bg-[#A855F7]/10 hover:text-[#A855F7] transition" onClick={() => setMobileOpen(false)}>
-              Contact
-            </Link>
-          </li>
-          {categories.map((cat) => (
-            <li key={cat.slug}>
-              <Link
-                href={`/${cat.slug}`}
-                className="block py-2 px-2 rounded hover:bg-[#A855F7]/10 hover:text-[#A855F7] transition"
-                onClick={() => setMobileOpen(false)}
-              >
-                {cat.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </header>
+        <p className="border-t border-line px-5 py-4 text-sm italic text-muted">
+          Stories of discovery, faith, and adventure.
+        </p>
+      </nav>
+    </>
   );
 }

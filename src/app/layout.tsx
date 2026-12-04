@@ -1,13 +1,20 @@
 'use client";'
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
 import Navbar from "@/components/Navbar";
-import { Jost } from 'next/font/google';
+import { Fraunces, Jost } from 'next/font/google';
 import "./globals.css";
 
 const jost = Jost({
   subsets: ['latin'],
   weight: ['400', '500', '700'], // Add more weights if needed
+  display: 'swap',
+});
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-fraunces',
   display: 'swap',
 });
 
@@ -26,11 +33,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${jost.className} antialiased`}
+        className={`${jost.className} ${fraunces.variable} antialiased`}
       >
         <Navbar />
         {children}
         <Footer /> 
+        <ScrollToTop />
       </body>
 
     </html>

@@ -19,7 +19,8 @@ function newest(posts: Post[]): Post | undefined {
 
 // Sharing the main site shows the ruby, the real favicon, not any single story
 export const metadata: Metadata = {
-  title: "Jewel in the Mines",
+  title: { absolute: "Jewel in the Mines | Stories of discovery, faith, and adventure" },
+  alternates: { canonical: "/" },
   description: "Stories of discovery, faith, and adventure.",
   openGraph: {
     title: "Jewel in the Mines",

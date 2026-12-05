@@ -67,8 +67,22 @@ export default async function StoryPage({ slug, category }: { slug: string; cate
   const more = sameCat.filter((p) => p.slug?.current !== slug && p._id !== next?._id).slice(0, 4);
   const mins = readingTime(post.body);
 
+  // structured data so search engines understand this is an article
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt || undefined,
+    datePublished: post.publishedAt,
+    mainEntityOfPage: currentUrl,
+    image: post.mainImage ? [`${urlFor(post.mainImage)}?w=1200&fm=jpg&q=82`] : undefined,
+    author: { "@type": "Person", name: post.author?.name || "Imelda Nasubo" },
+    publisher: { "@type": "Organization", name: "Jewel in the Mines", logo: { "@type": "ImageObject", url: `${site}/og-ruby.png` } },
+  };
+
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <ReadingProgress targetId="story-text" />
 
       <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">

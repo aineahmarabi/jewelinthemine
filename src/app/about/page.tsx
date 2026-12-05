@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata = { title: "About | Jewel in the Mines" };
+export const metadata = {
+  title: "About",
+  description: "Imelda Nasubo is a mining engineer in Nairobi writing about discovery, faith and adventure.",
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
   return (

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ];
   }
   return {
-    title: `${post.title} | Jewel in the Mines`,
+    title: post.title,
     description,
     alternates: { canonical: url },
     openGraph: { title: post.title, description, url, type: "article", images, publishedTime: post.publishedAt },

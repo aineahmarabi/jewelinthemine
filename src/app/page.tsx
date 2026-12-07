@@ -99,7 +99,7 @@ export default async function Home() {
                   <h2 id={`${l.id}-h`} className="text-2xl font-normal sm:text-3xl">
                     {l.name}
                   </h2>
-                  <p className="hidden text-xs uppercase tracking-[0.25em] opacity-60 sm:block">
+                  <p className="basis-full text-[0.65rem] uppercase tracking-[0.2em] opacity-70 sm:basis-auto sm:text-xs sm:tracking-[0.25em] sm:opacity-60">
                     {l.depth === 0 ? "Surface" : `${l.depth} m`} &middot; {l.motif}
                   </p>
                 </div>

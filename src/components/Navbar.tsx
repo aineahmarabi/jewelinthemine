@@ -7,10 +7,10 @@ import Ruby from "./Ruby";
 const categories = [
   { href: "/mining", label: "Mining" },
   { href: "/mentorship", label: "Mentorship" },
-  { href: "/faith", label: "Faith" },
+  { href: "/relationship", label: "Relationship" },
   { href: "/travel", label: "Travel" },
   { href: "/reflections", label: "Reflections" },
-  { href: "/relationship", label: "Relationship" },
+  { href: "/faith", label: "Faith" },
 ];
 const pages = [
   { href: "/about", label: "About" },

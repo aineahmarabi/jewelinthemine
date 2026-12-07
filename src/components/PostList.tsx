@@ -16,10 +16,10 @@ export type Post = {
 export const GENRES = [
   { name: "Mining", blurb: "Notes, stories and adventure from the Bundus" },
   { name: "Mentorship", blurb: "Lessons passed hand to hand: what I was taught and what I try to pass on." },
-  { name: "Faith", blurb: "Where belief meets ordinary days: gratitude, God's sovereignty, grace and mercy" },
+  { name: "Relationship", blurb: "Family, friendship and love: the people who shape us." },
   { name: "Travel", blurb: "Roads, places and the history nobody handed us in school." },
   { name: "Reflections", blurb: "Quiet pages written to make sense of a season." },
-  { name: "Relationship", blurb: "Family, friendship and love: the people who shape us." },
+  { name: "Faith", blurb: "Where belief meets ordinary days: gratitude, God's sovereignty, grace and mercy" },
 ];
 
 export const fmtDate = (d?: string) =>

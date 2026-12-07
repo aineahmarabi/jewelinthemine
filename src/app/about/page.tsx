@@ -72,13 +72,13 @@ export default function AboutPage() {
         </aside>
       </div>
 
-      <div className="relative mt-14 aspect-[16/10] overflow-hidden rounded-xl bg-line/40">
+      <div className="relative mt-14 aspect-[16/9] overflow-hidden rounded-xl bg-line/40">
         <Image
-          src="/Imelda.jpg"
-          alt="Imelda writing in a notebook"
+          src="/imelda-pit.webp"
+          alt="Imelda laughing on site at the pit, hands up, with a CAT excavator behind her"
           fill
           sizes="(min-width: 1024px) 64rem, 100vw"
-          className="object-contain"
+          className="object-cover object-[50%_35%]"
         />
       </div>
     </main>

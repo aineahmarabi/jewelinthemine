@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import AboutGallery from "@/components/AboutGallery";
 
 export const metadata = {
   title: "About",
@@ -72,15 +73,7 @@ export default function AboutPage() {
         </aside>
       </div>
 
-      <div className="relative mt-14 aspect-[16/9] overflow-hidden rounded-xl bg-line/40">
-        <Image
-          src="/imelda-pit.webp"
-          alt="Imelda laughing on site at the pit, hands up, with a CAT excavator behind her"
-          fill
-          sizes="(min-width: 1024px) 64rem, 100vw"
-          className="object-cover object-[50%_35%]"
-        />
-      </div>
+      <AboutGallery />
     </main>
   );
 }
